@@ -7,12 +7,22 @@ const PORT = process.env.PORT || 3000
 
 const app = express()
 app.use(express.json())
-app.use(cors())
+app.use(cors(
+    {
+        origin: [
+            "http://localhost:5173",
+            "http://localhost:5174",
+            "http://localhost:3000",
+            // add production url
+        ],
+        credentials: true,
+    }
+))
 
 app.get("/api/message", (req, res)=> {
     res.json({message: "hello Shreyeshi"})  
 })
 
-app.listen(PORT , ()=> {
+app.listen(PORT ,"0.0.0.0", ()=> {
     console.log(`Server starting on port ${PORT}`)
 })
